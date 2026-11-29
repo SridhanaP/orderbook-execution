@@ -1,8 +1,8 @@
 # Order Book Dynamics and Optimal Execution
 
-![CI](https://github.com/YOUR-USERNAME/orderbook-execution/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/SridhanaP/orderbook-execution/actions/workflows/ci.yml/badge.svg)
 
-**Live demo:** _add your Hugging Face / Render link here_
+**Live demo:** https://orderbook-lab-sridhana.streamlit.app
 
 A market microstructure research system connected to a **live exchange order book**
 (Kraken, public WebSocket API) and to **historical Nasdaq data** (LOBSTER). It keeps a
