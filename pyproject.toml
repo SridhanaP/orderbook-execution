@@ -1,0 +1,30 @@
+[build-system]
+requires = ["scikit-build-core>=0.8", "pybind11>=2.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "orderbook-execution"
+version = "0.3.0"
+description = "Order book dynamics, price impact and optimal execution research system"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "websocket-client>=1.6",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40,<1.46", "plotly>=5.20,<6"]
+sql = ["duckdb>=1.0"]
+dev = ["pytest>=7"]
+
+[tool.scikit-build]
+cmake.build-type = "Release"
+wheel.packages = ["src/lob"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

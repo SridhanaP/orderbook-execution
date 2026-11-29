@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.18)
+project(lobcore LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+# Core engine, shared by the Python module and the C++ tests
+add_library(lob_core STATIC cpp/src/order_book.cpp cpp/src/replay.cpp)
+target_include_directories(lob_core PUBLIC cpp/include)
+set_target_properties(lob_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+option(BUILD_PYTHON "Build the lobcore Python module" ON)
+if(BUILD_PYTHON)
+  find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
+  find_package(pybind11 CONFIG REQUIRED)
+  pybind11_add_module(lobcore cpp/bindings/pybind.cpp)
+  target_link_libraries(lobcore PRIVATE lob_core)
+  install(TARGETS lobcore DESTINATION .)
+endif()
+
+option(BUILD_TESTS "Build C++ unit tests (GoogleTest)" OFF)
+if(BUILD_TESTS)
+  include(FetchContent)
+  FetchContent_Declare(googletest
+    URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip)
+  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(googletest)
+  enable_testing()
+  add_executable(test_order_book cpp/tests/test_order_book.cpp)
+  target_link_libraries(test_order_book PRIVATE lob_core GTest::gtest_main)
+  include(GoogleTest)
+  gtest_discover_tests(test_order_book)
+endif()

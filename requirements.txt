@@ -1,0 +1,9 @@
+# Website dependencies. The app also runs without the compiled C++ engine
+# (it falls back to the pure-Python engine), so this file is enough for
+# Streamlit Community Cloud. Docker builds the C++ engine as well.
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+websocket-client>=1.6
+streamlit>=1.40,<1.46
+plotly>=5.20,<6
