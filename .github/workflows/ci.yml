@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build C++ engine and install package
+        run: pip install ".[dev]"
+      - name: Confirm the C++ engine is used
+        run: python -c "import lob; print(lob.BACKEND); assert 'C++' in lob.BACKEND"
+      - name: Python tests
+        run: pytest -q
+      - name: C++ unit tests
+        run: |
+          cmake -S . -B build -DBUILD_TESTS=ON -DBUILD_PYTHON=OFF
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure
+      - name: Engine check on real data (runs when LOBSTER zips are in data/lobster)
+        run: |
+          for f in data/lobster/*.zip; do
+            [ -e "$f" ] || continue
+            python scripts/validate_lobster.py "$f"
+            python benchmarks/bench_replay.py "$f"
+          done
