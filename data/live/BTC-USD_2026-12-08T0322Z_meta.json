@@ -1,0 +1,15 @@
+{
+  "connected": false,
+  "book_messages": 121081,
+  "trades": 1243,
+  "checksum_ok": 121081,
+  "checksum_failed": 0,
+  "resyncs": 0,
+  "reconnects": 0,
+  "started": 1796700133.4161105,
+  "last_message": 1796701333.399276,
+  "error": null,
+  "symbol": "BTC/USD",
+  "levels": 10,
+  "rows": 121081
+}
